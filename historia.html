@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Historia | Funeraria Peña</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. CONFIGURACIÓN BÁSICA Y FUENTES --- */
+        :root {
+            --color-dark: #1C1C1C; /* Negro Profundo */
+            --color-light: #F5F5F5; /* Gris Claro Cálido */
+            --color-gold: #B8860B; /* Dorado Primario */
+            --color-green: #6B8E23; /* Verde Oliva */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--color-dark);
+            background-color: var(--color-light);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-gold);
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--color-dark);
+        }
+
+        /* --- 2. ENCABEZADO Y NAVEGACIÓN --- */
+        .main-header {
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* MODIFICACIÓN: Estilos del Logo y Nombre Combinados */
+        .logo {
+            display: flex; /* Permite que imagen y texto estén lado a lado */
+            align-items: center; /* Centra verticalmente */
+            gap: 10px; /* Espacio entre el logo y el texto */
+        }
+
+        .logo-img {
+            height: 40px; /* Tamaño del logo */
+            width: auto;
+        }
+        
+        .logo-text {
+            font-family: 'Lora', serif;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: var(--color-gold);
+        }
+        /* FIN MODIFICACIÓN LOGO */
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .main-nav li {
+            margin-left: 25px;
+        }
+
+        .main-nav a {
+            color: var(--color-light);
+            font-weight: 300;
+            padding: 5px 0;
+            display: block;
+        }
+
+        a:hover {
+            color: var(--color-dark);
+        }
+
+        .cta-nav {
+            border: 1px solid var(--color-gold);
+            padding: 8px 15px !important;
+            border-radius: 4px;
+            color: var(--color-gold) !important;
+        }
+
+        /* --- 3. BOTONES Y LLAMADAS A LA ACCIÓN (CTA) --- */
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .primary-cta {
+            background-color: var(--color-gold);
+            color: var(--color-dark);
+            border: 2px solid var(--color-gold);
+        }
+
+        .primary-cta:hover {
+            background-color: var(--color-dark);
+            color: var(--color-gold);
+            border-color: var(--color-gold);
+        }
+
+        .secondary-cta {
+            background-color: transparent;
+            color: var(--color-dark);
+            border: 2px solid var(--color-dark);
+        }
+
+        .secondary-cta:hover {
+            background-color: var(--color-dark);
+            color: var(--color-light);
+        }
+        
+        .submit-button {
+            width: 100%;
+            border: none;
+        }
+
+        /* --- 4. SECCIONES GENERALES Y TIPOGRAFÍA --- */
+        section {
+            padding: 80px 5%;
+            min-height: 40vh;
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        h3 {
+            color: var(--color-gold);
+            font-weight: 500;
+        }
+
+        .title-gold {
+            color: var(--color-gold);
+        }
+
+        /* --- Estilos Específicos de historia.html (Y el resto del CSS de index.html) --- */
+
+        .hero-section {
+            background: var(--color-dark);
+            color: var(--color-light);
+            text-align: center;
+            padding: 150px 5%;
+            
+            background-image: url('imagenes/fondo.jpg'); /* Ruta de fondo mantenida */
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            background-blend-mode: overlay;
+            background-color: rgba(28, 28, 28, 0.7);
+        }
+
+        /* Estilos de Contenido para historia.html */
+        .history-section {
+            padding: 80px 5%;
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .mision-vision-grid {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .mision-vision-grid article {
+            flex: 1;
+            padding: 20px;
+            border-top: 3px solid var(--color-gold);
+            background-color: var(--color-light);
+            border-radius: 5px;
+        }
+        
+        /* AÑADIDO: Estilos responsive mínimos para la cabecera (copiado de index.html) */
+        .main-footer {
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-header {
+                flex-direction: column;
+            }
+            .main-nav ul {
+                flex-direction: column;
+                align-items: center;
+                margin-top: 10px;
+            }
+            .main-nav li {
+                margin: 5px 0;
+            }
+        }
+        /* FIN CSS */
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <img src="logo.jpg" alt="Logotipo de Funeraria Peña" class="logo-img">
+            <span class="logo-text">Funeraria Peña</span>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html#producto">Urna Ecológica</a></li>
+                <li><a href="index.html#digital">Memoria Digital</a></li>
+                <li><a href="index.html#qr">Muro de Recuerdo</a></li>
+                
+                <li><a href="#" style="color: var(--color-gold);">Nuestra Historia</a></li>
+                
+                <li><a href="index.html#contacto" class="cta-nav">Atención al Cliente</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="history-section">
+            <h2 class="title-gold">Funeraria Peña: Un Legado de Respeto y Vida</h2>
+            
+            <p style="margin-bottom: 40px;">
+                Desde nuestra fundación en la CDMX, Funeraria Peña ha buscado redefinir la memoria. Entendemos que la despedida es un proceso, no un final. Impulsados por el compromiso ambiental y el deseo de honrar la vida de forma duradera, fusionamos la tradición con la tecnología para ofrecer una experiencia que es a la vez solemne y esperanzadora.
+            </p>
+
+            <div class="mision-vision-grid">
+                <article>
+                    <h3 class="title-gold">Misión</h3>
+                    <p>Ofrecer servicios funerarios innovadores y sustentables que transformen el duelo en un legado de vida. Conectamos a las familias a través de la memoria digital y el crecimiento tangible de la naturaleza.</p>
+                </article>
+                
+                <article>
+                    <h3 class="title-gold">Visión</h3>
+                    <p>Ser el referente líder en servicios funerarios ecológicos y plataformas de memoria digital en Latinoamérica, promoviendo una cultura de despedida consciente, moderna y profundamente respetuosa con el planeta.</p>
+                </article>
+            </div>
+
+            <h2 style="margin-top: 60px;">Nuestros Valores</h2>
+
+            <ul style="list-style: none; padding: 0; display: flex; justify-content: space-around; max-width: 600px; margin: 20px auto;">
+                <li>**Respeto**</li>
+                <li>**Sustentabilidad**</li>
+                <li>**Innovación**</li>
+                <li>**Empatía**</li>
+            </ul>
+
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>Funeraria Peña © 2025. Elegancia y Conciencia Ambiental.</p>
+    </footer>
+
+</body>
+</html>
